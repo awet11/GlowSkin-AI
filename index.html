@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f4c5c">
 <title>GlowSkin AI</title>
+<link rel="icon" id="fav" type="image/png">
+<link rel="apple-touch-icon" id="aIcon">
+<link rel="manifest" id="man">
 <style>
 body{font-family:sans-serif;background:linear-gradient(135deg,#0f4c5c,#2a9d8f);color:#fff;margin:0;padding:18px;display:flex;flex-direction:column;align-items:center;min-height:100vh;box-sizing:border-box}
 .box{background:rgba(0,0,0,.35);backdrop-filter:blur(12px);border-radius:22px;padding:22px;width:100%;max-width:460px}
@@ -61,6 +64,16 @@ footer{margin-top:auto;padding-top:18px;font-size:12px;color:#e0fbfc;text-align:
 </div>
 <footer>© 2026 Awet - GlowSkin AI. All Rights Reserved.</footer>
 <script>
+(function(){
+const c=document.createElement('canvas');c.width=512;c.height=512;
+const x=c.getContext('2d');x.fillStyle='#0f4c5c';x.fillRect(0,0,512,512);
+x.fillStyle='#f4a261';x.beginPath();x.arc(256,256,200,0,Math.PI*2);x.fill();
+x.fillStyle='#1d3557';x.font='bold 85px sans-serif';x.textAlign='center';x.textBaseline='middle';
+x.fillText('GlowSkin',256,260);const u=c.toDataURL('image/png');
+document.getElementById('fav').href=u;document.getElementById('aIcon').href=u;
+const m={name:"GlowSkin AI",short_name:"GlowSkin",start_url:window.location.href,display:"standalone",background_color:"#0f4c5c",theme_color:"#0f4c5c",icons:[{src:u,sizes:"512x512",type:"image/png"}]};
+document.getElementById('man').href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/json'}));
+})();
 const K=["AQ.Ab8RN6IOzgHrTfLbr9zSpsG67","jRDw8bgmTmvnWcpKMasPimmIQ"].join("");
 let L="en",img64=null,imgT=null;
 const T={
