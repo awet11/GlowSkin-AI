@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f4c5c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>GlowSkin AI</title>
+    <link rel="icon" id="appFavicon" type="image/png">
+    <link rel="apple-touch-icon" id="appleIcon">
+    <link rel="manifest" id="appManifest">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f4c5c 0%, #2a9d8f 100%);
+            color: #fff;
+            margin: 0;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(14px);
+            border-radius: 24px;
+            padding: 22px;
+            width: 100%;
+            max-width: 470px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+        }
+        h1 { text-align: center; font-size: 28px; margin: 0 0 5px 0; letter-spacing: 0.5px; }
+        p.subtitle { text-align: center; font-size: 13px; color: #e0fbfc; margin: 0 0 18px 0; }
+        .lang-switch {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+        .lang-btn {
+            padding: 6px 12px;
+            font-size: 13px;
+            background: rgba(255,255,255,0.18);
+            color: #fff;
+            border: none;
+            border-radius: 18px;
+            cursor: pointer;
+        }
+        .lang-btn.active { background: #f4a261; color: #1d3557; font-weight: bold; }
+        label { display: block; font-size: 13px; margin-bottom: 5px; color: #e0fbfc; font-weight: 600; }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            margin-bottom: 14px;
+            font-size: 15px;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.95);
+            color: #222;
+        }
+        .photo-box {
+            border: 2px dashed rgba(255, 255, 255, 0.5);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+        }
+        .photo-box img {
+            max-width: 120px;
+            max-height: 120px;
+            border-radius: 12px;
+            margin-top: 10px;
+            display: none;
+            object-fit: cover;
+        }
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+        .row > div { flex: 1; }
+        button.main-btn {
+            width: 100%;
+            padding: 15px;
+            background: #f4a261;
+            color: #1d3557;
+            font-weight: bold;
+            font-size: 17px;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+        button.main-btn:hover { background: #e76f51; color: #fff; }
+        .result-box {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.14);
+            padding: 16px;
+            border-radius: 14px;
+            line-height: 1.7;
+            font-size: 15px;
+            display: none;
+            white-space: pre-wrap;
+            border-left: 4px solid #f4a261;
+        }
+        button.share-btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px;
+            background: #25D366;
+            color: #fff;
+            font-weight: bold;
+            font-size: 15px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: none;
+        }
+        .disclaimer {
+            font-size: 11px;
+            color: #cce3de;
+            margin-top: 14px;
+            text-align: center;
+            line-height: 1.4;
+        }
+        footer {
+            margin-top: auto;
+            padding-top: 20px;
+            font-size: 12px;
+            color: #e0fbfc;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✨ GlowSkin AI</h1>
+    <p class="subtitle" id="subTitle">Global AI Skin & Personalized Nutrition Guide</p>
+
+    <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('en', this)">English</button>
+        <button class="lang-btn" onclick="setLang('ti', this)">ትግርኛ</button>
+        <button class="lang-btn" onclick="setLang('am', this)">አማርኛ</button>
+        <button class="lang-btn" onclick="setLang('es', this)">Español</button>
+        <button class="lang-btn" onclick="setLang('ar', this)">العربية</button>
+    </div>
+
+    <div class="photo-box" onclick="document.getElementById('faceInput').click()">
+        <div id="photoText">📸 Tap to Take Selfie or Upload Face Photo (Optional)</div>
+        <input type="file" id="faceInput" accept="image/*" style="display:none" onchange="previewImage(event)">
+        <center><img id="previewImg" alt="Face Preview"></center>
+    </div>
+
+    <label id="lblCountry">🌍 Country / City (for local foods):</label>
+    <input type="text" id="userLocation" placeholder="e.g. Uganda, USA, Eritrea, Saudi Arabia, Mexico...">
+
+    <div class="row">
+        <div>
+            <label id="lblWeight">⚖️ Current Weight (kg):</label>
+            <input type="number" id="userWeight" placeholder="e.g. 65">
+        </div>
+        <div>
+            <label id="lblGoal">🎯 Weight Goal:</label>
+            <select id="weightGoal">
+                <option value="Gain Weight">Gain Weight</option>
+                <option value="Lose Weight">Lose Weight</option>
+                <option value="Maintain Healthy Weight">Maintain Weight</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row">
+        <div>
+            <label id="lblDiet">🥗 Dietary / Culture:</label>
+            <select id="dietPref">
+                <option value="All Foods">All Foods</option>
+                <option value="Halal Only">Halal (ሓላል)</option>
+                <option value="Vegan / Fasting">Vegan / Fasting</option>
+                <option value="Vegetarian">Vegetarian</option>
+            </select>
+        </div>
+        <div>
+            <label id="lblBudget">💰 Budget Level:</label>
+            <select id="budgetLevel">
+                <option value="Affordable / Low Budget">Affordable / Low</option>
+                <option value="Medium Budget">Medium</option>
+                <option value="High Budget">High</option>
+            </select>
+        </div>
+    </div>
+
+    <button class="main-btn" id="mainBtn" onclick="analyzeGlow()">✨ Get My Skin & Food Plan</button>
+
+    <div class="result-box" id="resultBox"></div>
+    <button class="share-btn" id="shareBtn" onclick="sharePlan()">📤 Share My Plan</button>
+
+    <div class="disclaimer" id="disclaimerText">
+        *Note: GlowSkin AI provides general wellness and nutritional guidance, not medical diagnosis. Consult a doctor for medical skin conditions.
+    </div>
+</div>
+
+<footer>
+    © 2026 Awet - GlowSkin AI. All Rights Reserved.
+</footer>
+
+<script>
+    const API_KEY = ["AQ.Ab8RN6IOzgHrTfLbr9zSpsG67", "jRDw8bgmTmvnWcpKMasPimmIQ"].join("");
+    let currentLang = 'en';
+    let base64Image = null;
+    let imageMimeType = null;
+
+    (function setupPWA() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#0f4c5c';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillStyle = '#f4a261';
+        ctx.beginPath();
+        ctx.arc(256, 256, 200, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#1d3557';
+        ctx.font = 'bold 85px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('GlowSkin', 256, 260);
+        const iconUrl = canvas.toDataURL('image/png');
+
+        document.getElementById('appFavicon').href = iconUrl;
+        document.getElementById('appleIcon').href = iconUrl;
+
+        const manifest = {
+            name: "GlowSkin AI",
+            short_name: "GlowSkin",
+            start_url: window.location.href,
+            display: "standalone",
+            background_color: "#0f4c5c",
+            theme_color: "#0f4c5c",
+            icons: [{ src: iconUrl, sizes: "512x512", type: "image/png" }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        document.getElementById('appManifest').href = URL.createObjectURL(blob);
+    })();
+
+    const translations = {
+        en: {
+            sub: "Global AI Skin & Personalized Nutrition Guide",
+            photo: "📸 Tap to Take Selfie or Upload Face Photo (Optional)",
+            country: "🌍 Country / City (for local foods):",
+            weight: "⚖️ Current Weight (kg):",
+            goal: "🎯 Weight Goal:",
+            diet: "🥗 Dietary / Culture:",
+            budget: "💰 Budget Level:",
+            btn: "✨ Get My Skin & Food Plan",
+            share: "📤 Share My Plan"
+        },
+        ti: {
+            sub: "ገጽካን ሚዛንካን ሪኡ ምስ ዓቕምኻ ዝኸይድ መግቢ ዝሕብር ዓለምለኻዊ AI",
+            photo: "📸 ስእሊ ገጽካ ንምስኣል ወይ ንምምራጽ ኣብዚ ጠውቕ",
+            country: "🌍 ዘለኻዮ ሃገር ወይ ከተማ (ኣብ ከባቢኻ ዝርከብ መግቢ ንምሕባር)፦",
+            weight: "⚖️ ናይ ሕጂ ሚዛንካ (kg)፦",
+            goal: "🎯 ናይ ሚዛን ዕላማ፦",
+            diet: "🥗 ባህሊ / ሃይማኖት ምርጫ፦",
+            budget: "💰 ዓቕሚ ጁባ (Budget)፦",
+            btn: "✨ ንቆርበተይን ሚዛነይን ዝኸውን መግቢ ኣርእየኒ",
+            share: "📤 ንኻልኦት ኣካፍል (Share)"
+        },
+        am: {
