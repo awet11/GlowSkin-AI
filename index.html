@@ -68,7 +68,7 @@ const K=["AQ.Ab8RN6IOzgHrTfLbr9zSpsG67","jRDw8bgmTmvnWcpKMasPimmIQ"].join("");
 let L="en",img64=null,imgT=null;
 const T={
 en:{sub:"Global AI Skin & Personalized Nutrition Guide",p:"📸 Tap to Take Selfie or Choose Photo",loc:"🌍 Country / City:",w:"⚖️ Weight (kg):",g:"🎯 Goal:",d:"🥗 Diet / Culture:",b:"💰 Budget:",btn:"✨ Get My Skin & Food Plan",s:"📤 Share Plan"},
-ti:{sub:"ገጽካን ሚዛንካን ሪኡ ምስ ዓቕምኻ ዝኸይድ መግቢ ዝሕብር AI",p:"📸 ስእሊ ገጽካ ንምስኣል ወይ ንምምራጽ ኣብዚ ጠውቕ",loc:"🌍 ዘለኻዮ ሃገር ወይ ከተማ፦",w:"⚖️ ሚዛንካ (kg)፦",g:"🎯 ዕላማ፦",d:"🥗 ባህሊ / ሃይማኖት፦",b:"💰 ዓቕሚ ጁባ፦",btn:"✨ መግቢ ኣርእየኒ",s:"📤 ንኻልኦት ኣካፍል"},
+ti:{sub:"ገጽካን ሚዛንካን ብምርኣይ ምስ ዓቕምኻ ዝኸይድ መግቢ ዝሕብር AI",p:"📸 ስእሊ ገጽካ ንምስኣል ወይ ንምምራጽ ኣብዚ ጠውቕ",loc:"🌍 ዘለኻዮ ሃገር ወይ ከተማ፦",w:"⚖️ ሚዛንካ (kg)፦",g:"🎯 ዕላማ፦",d:"🥗 ባህሊ / ሃይማኖት፦",b:"💰 ዓቕሚ ጁባ፦",btn:"✨ መግቢ ኣርእየኒ",s:"📤 ንኻልኦት ኣካፍል"},
 am:{sub:"ፊትዎን እና ክብደትዎን አይቶ ተስማሚ ምግብ የሚመክር AI",p:"📸 ፎቶ ለማንሳት ወይም ለመምረጥ ይጫኑ",loc:"🌍 ያሉበት ሀገር / ከተማ፦",w:"⚖️ ክብደት (kg)፦",g:"🎯 ግብ፦",d:"🥗 የአመጋገብ ምርጫ፦",b:"💰 በጀት፦",btn:"✨ ምግብ አሳየኝ",s:"📤 አጋራ"},
 es:{sub:"Guía Global de Piel y Nutrición con IA",p:"📸 Toca para tomar selfie o subir foto",loc:"🌍 País / Ciudad:",w:"⚖️ Peso (kg):",g:"🎯 Objetivo:",d:"🥗 Dieta:",b:"💰 Presupuesto:",btn:"✨ Obtener Plan",s:"📤 Compartir"},
 ar:{sub:"دليل عالمي للبشرة والتغذية بالذكاء الاصطناعي",p:"📸 اضغط لالتقاط صورة أو اختيار صورة",loc:"🌍 الدولة / المدينة:",w:"⚖️ الوزن:",g:"🎯 الهدف:",d:"🥗 النظام الغذائي:",b:"💰 الميزانية:",btn:"✨ احصل على الخطة",s:"📤 مشاركة"}
@@ -93,8 +93,8 @@ const loc=document.getElementById('uLoc').value||"Global",w=document.getElementB
 const res=document.getElementById('res'),sBtn=document.getElementById('sBtn');
 const ln={en:"English",ti:"Tigrinya",am:"Amharic",es:"Spanish",ar:"Arabic"};
 res.style.display="block";sBtn.style.display="none";
-res.innerText=L==="ti"?"ቆርበትካን ሚዛንካን ይምርመር ኣሎ... ✨🥗⏳":"Analyzing skin & preparing your meal plan... ✨🥗⏳";
-const pr=`You are GlowSkin AI. Respond ONLY in ${ln[L]}. Do NOT use ** or ##. Location: ${loc}, Weight: ${w}kg, Goal: ${g}, Diet: ${d}, Budget: ${b}, Photo: ${img64?"Yes (analyze visible skin hydration/glow gently)":"No"}. Give 3 short emoji sections: 1. Skin & Vitamin Observation 2. Local Foods for Glowing Skin in ${loc} (${b}, ${d}) 3. Daily Meal Plan to ${g}.`;
+res.innerText=L==="ti"?"ቆርበት ገጽካን ሚዛንካን ይምርመር ኣሎ... ✨🥗⏳":"Analyzing skin & preparing your meal plan... ✨🥗⏳";
+const pr=`You are GlowSkin AI. Respond ONLY in ${ln[L]}. Do NOT use ** or ##. Critical Tigrinya rule: If responding in Tigrinya, use accurate spelling and grammar; NEVER misspell words (for example, write ገጽካ for face, NEVER write ጸጸት). Location: ${loc}, Weight: ${w}kg, Goal: ${g}, Diet: ${d}, Budget: ${b}, Photo: ${img64?"Yes (analyze visible skin hydration/glow gently)":"No"}. Give 3 short emoji sections: 1. Skin & Vitamin Observation 2. Local Foods for Glowing Skin in ${loc} (${b}, ${d}) 3. Daily Meal Plan to ${g}.`;
 const parts=[{text:pr}];if(img64)parts.push({inline_data:{mime_type:imgT,data:img64}});
 try{
 let data=await ask('gemini-3.5-flash',parts);
