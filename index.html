@@ -31,7 +31,7 @@ footer{margin-top:auto;padding-top:18px;font-size:12px;color:#e0fbfc;text-align:
 <body>
 <div class="box">
 <h1>✨ GlowSkin AI</h1>
-<p class="sub" id="sub">Global AI Skin & Personalized Nutrition Guide</p>
+<p class="sub">Global AI Skin & Personalized Nutrition Guide</p>
 <div class="langs">
 <button class="lbtn act" onclick="setL('en',this)">English</button>
 <button class="lbtn" onclick="setL('ti',this)">ትግርኛ</button>
@@ -40,24 +40,24 @@ footer{margin-top:auto;padding-top:18px;font-size:12px;color:#e0fbfc;text-align:
 <button class="lbtn" onclick="setL('ar',this)">العربية</button>
 </div>
 <label class="pic" for="fIn">
-<span id="pTxt">📸 Tap to Take Selfie or Choose Photo</span>
+<span>📸 Tap to Take Selfie or Choose Photo</span>
 <input type="file" id="fIn" accept="image/*" style="display:none" onchange="loadImg(event)">
 <center><img id="pImg"></center>
 </label>
-<label id="lLoc">🌍 Country / City:</label>
+<label>🌍 Country / City:</label>
 <input type="text" id="uLoc" placeholder="e.g. Uganda, USA, Eritrea, Saudi Arabia...">
 <div class="row">
-<div><label id="lW">⚖️ Weight (kg):</label><input type="number" id="uW" placeholder="65"></div>
-<div><label id="lG">🎯 Goal:</label>
+<div><label>⚖️ Weight (kg):</label><input type="number" id="uW" placeholder="65"></div>
+<div><label>🎯 Goal:</label>
 <select id="uG"><option value="Gain Weight">Gain Weight</option><option value="Lose Weight">Lose Weight</option><option value="Maintain Weight">Maintain</option></select></div>
 </div>
 <div class="row">
-<div><label id="lD">🥗 Diet / Culture:</label>
-<select id="uD"><option value="All Foods">All Foods</option><option value="Halal Only">Halal (ሓላል)</option><option value="Vegan / Fasting">Vegan / Fasting</option></select></div>
-<div><label id="lB">💰 Budget:</label>
+<div><label>🥗 Diet / Culture:</label>
+<select id="uD"><option value="All Foods">All Foods</option><option value="Halal Only">Halal</option><option value="Vegan / Fasting">Vegan / Fasting</option></select></div>
+<div><label>💰 Budget:</label>
 <select id="uB"><option value="Affordable / Low Budget">Affordable / Low</option><option value="Medium Budget">Medium</option><option value="High Budget">High</option></select></div>
 </div>
-<button class="mbtn" id="mBtn" onclick="runAI()">✨ Get My Skin & Food Plan</button>
+<button class="mbtn" onclick="runAI()">✨ Get My Skin & Food Plan</button>
 <div class="res" id="res"></div>
 <button class="sbtn" id="sBtn" onclick="shr()">📤 Share Plan</button>
 <div class="disc">*General wellness & nutrition guide only, not medical advice.</div>
@@ -66,18 +66,8 @@ footer{margin-top:auto;padding-top:18px;font-size:12px;color:#e0fbfc;text-align:
 <script>
 const K=["AQ.Ab8RN6IOzgHrTfLbr9zSpsG67","jRDw8bgmTmvnWcpKMasPimmIQ"].join("");
 let L="en",img64=null,imgT=null;
-const T={
-en:{sub:"Global AI Skin & Personalized Nutrition Guide",p:"📸 Tap to Take Selfie or Choose Photo",loc:"🌍 Country / City:",w:"⚖️ Weight (kg):",g:"🎯 Goal:",d:"🥗 Diet / Culture:",b:"💰 Budget:",btn:"✨ Get My Skin & Food Plan",s:"📤 Share Plan"},
-ti:{sub:"ገጽካን ሚዛንካን ብምርኣይ ምስ ዓቕምኻ ዝኸይድ መግቢ ዝሕብር AI",p:"📸 ስእሊ ገጽካ ንምስኣል ወይ ንምምራጽ ኣብዚ ጠውቕ",loc:"🌍 ዘለኻዮ ሃገር ወይ ከተማ፦",w:"⚖️ ሚዛንካ (kg)፦",g:"🎯 ዕላማ፦",d:"🥗 ባህሊ / ሃይማኖት፦",b:"💰 ዓቕሚ ጁባ፦",btn:"✨ መግቢ ኣርእየኒ",s:"📤 ንኻልኦት ኣካፍል"},
-am:{sub:"ፊትዎን እና ክብደትዎን አይቶ ተስማሚ ምግብ የሚመክር AI",p:"📸 ፎቶ ለማንሳት ወይም ለመምረጥ ይጫኑ",loc:"🌍 ያሉበት ሀገር / ከተማ፦",w:"⚖️ ክብደት (kg)፦",g:"🎯 ግብ፦",d:"🥗 የአመጋገብ ምርጫ፦",b:"💰 በጀት፦",btn:"✨ ምግብ አሳየኝ",s:"📤 አጋራ"},
-es:{sub:"Guía Global de Piel y Nutrición con IA",p:"📸 Toca para tomar selfie o subir foto",loc:"🌍 País / Ciudad:",w:"⚖️ Peso (kg):",g:"🎯 Objetivo:",d:"🥗 Dieta:",b:"💰 Presupuesto:",btn:"✨ Obtener Plan",s:"📤 Compartir"},
-ar:{sub:"دليل عالمي للبشرة والتغذية بالذكاء الاصطناعي",p:"📸 اضغط لالتقاط صورة أو اختيار صورة",loc:"🌍 الدولة / المدينة:",w:"⚖️ الوزن:",g:"🎯 الهدف:",d:"🥗 النظام الغذائي:",b:"💰 الميزانية:",btn:"✨ احصل على الخطة",s:"📤 مشاركة"}
-};
 function setL(l,btn){
 L=l;document.querySelectorAll('.lbtn').forEach(b=>b.classList.remove('act'));btn.classList.add('act');
-const t=T[l];document.getElementById('sub').innerText=t.sub;document.getElementById('pTxt').innerText=t.p;
-document.getElementById('lLoc').innerText=t.loc;document.getElementById('lW').innerText=t.w;document.getElementById('lG').innerText=t.g;
-document.getElementById('lD').innerText=t.d;document.getElementById('lB').innerText=t.b;document.getElementById('mBtn').innerText=t.btn;document.getElementById('sBtn').innerText=t.s;
 }
 function loadImg(e){
 const f=e.target.files[0];if(!f)return;imgT=f.type;
@@ -93,8 +83,18 @@ const loc=document.getElementById('uLoc').value||"Global",w=document.getElementB
 const res=document.getElementById('res'),sBtn=document.getElementById('sBtn');
 const ln={en:"English",ti:"Tigrinya",am:"Amharic",es:"Spanish",ar:"Arabic"};
 res.style.display="block";sBtn.style.display="none";
-res.innerText=L==="ti"?"ቆርበት ገጽካን ሚዛንካን ይምርመር ኣሎ... ✨🥗⏳":"Analyzing skin & preparing your meal plan... ✨🥗⏳";
-const pr=`You are GlowSkin AI. Respond ONLY in ${ln[L]}. Do NOT use ** or ##. Critical Tigrinya rule: If responding in Tigrinya, use accurate spelling and grammar; NEVER misspell words (for example, write ገጽካ for face, NEVER write ጸጸት). Location: ${loc}, Weight: ${w}kg, Goal: ${g}, Diet: ${d}, Budget: ${b}, Photo: ${img64?"Yes (analyze visible skin hydration/glow gently)":"No"}. Give 3 short emoji sections: 1. Skin & Vitamin Observation 2. Local Foods for Glowing Skin in ${loc} (${b}, ${d}) 3. Daily Meal Plan to ${g}.`;
+res.innerText="Analyzing skin & preparing your meal plan... ✨🥗⏳";
+const pr=`You are GlowSkin AI. Respond ONLY in ${ln[L]}. Do NOT use ** or ##.
+CRITICAL TIGRINYA GRAMMAR & SPELLING RULE: If responding in Tigrinya, write clean, accurate native Tigrinya. Double-check every Ge'ez character so words are never distorted:
+- Write ሕሱራት (cheap/affordable), NEVER ሕሱሳት.
+- Write ገጽካ (your face), NEVER ጸጸት.
+- Write ድኹም (weak), NEVER ድኻ.
+- Write መግብታት (foods) and ቆርበት (skin) accurately.
+Location: ${loc}, Weight: ${w}kg, Goal: ${g}, Diet: ${d}, Budget: ${b}, Photo: ${img64?"Yes (analyze visible skin hydration/glow gently)":"No"}.
+Give 3 short emoji sections:
+1. Skin & Vitamin Observation
+2. Local Foods for Glowing Skin in ${loc} (${b}, ${d})
+3. Daily Meal Plan to ${g}`;
 const parts=[{text:pr}];if(img64)parts.push({inline_data:{mime_type:imgT,data:img64}});
 try{
 let data=await ask('gemini-3.5-flash',parts);
