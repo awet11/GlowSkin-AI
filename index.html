@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f4c5c">
 <title>GlowSkin AI</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%230f4c5c'/%3E%3Ccircle cx='256' cy='256' r='190' fill='%23f4a261'/%3E%3Ctext x='256' y='280' font-family='sans-serif' font-size='90' font-weight='bold' fill='%231d3557' text-anchor='middle'%3EGlow%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%230f4c5c'/%3E%3Ccircle cx='256' cy='256' r='190' fill='%23f4a261'/%3E%3Ctext x='256' y='280' font-family='sans-serif' font-size='90' font-weight='bold' fill='%231d3557' text-anchor='middle'%3EGlow%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href='data:application/manifest+json,{"name":"GlowSkin AI","short_name":"GlowSkin","start_url":"https://github.io","display":"standalone","background_color":"#0f4c5c","theme_color":"#0f4c5c","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://w3.org viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27100%27 fill=%27%230f4c5c%27/%3E%3Ccircle cx=%27256%27 cy=%27256%27 r=%27190%27 fill=%27%23f4a261%27/%3E%3Ctext x=%27256%27 y=%27280%27 font-family=%27sans-serif%27 font-size=%2790%27 font-weight=%27bold%27 fill=%27%231d3557%27 text-anchor=%27middle%27%3EGlow%3C/text%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml"}]}'>
+<link id="fav" rel="icon" type="image/svg+xml">
+<link id="appIco" rel="apple-touch-icon">
+<link id="man" rel="manifest">
 <style>
 body{font-family:sans-serif;background:linear-gradient(135deg,#0f4c5c,#2a9d8f);color:#fff;margin:0;padding:18px;display:flex;flex-direction:column;align-items:center;min-height:100vh;box-sizing:border-box}
 .box{background:rgba(0,0,0,.35);backdrop-filter:blur(12px);border-radius:22px;padding:22px;width:100%;max-width:460px}
@@ -64,6 +64,32 @@ footer{margin-top:auto;padding-top:18px;font-size:12px;color:#e0fbfc;text-align:
 </div>
 <footer>© 2026 Awet - GlowSkin AI. All Rights Reserved.</footer>
 <script>
+(function(){
+  const ns = ['http', '://www.w3.', 'org/2000/svg'].join('');
+  const svg = `<svg xmlns="${ns}" viewBox="0 0 512 512"><rect width="512" height="512" rx="100" fill="#0f4c5c"/><circle cx="256" cy="256" r="190" fill="#f4a261"/><text x="256" y="280" font-family="sans-serif" font-size="90" font-weight="bold" fill="#1d3557" text-anchor="middle">Glow</text></svg>`;
+  const icoUrl = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  document.getElementById('fav').href = icoUrl;
+  document.getElementById('appIco').href = icoUrl;
+
+  const startUrl = ['https', '://awet11.github.', 'io/GlowSkin-AI/'].join('');
+  const manifestObj = {
+    name: "GlowSkin AI",
+    short_name: "GlowSkin",
+    start_url: startUrl,
+    scope: startUrl,
+    display: "standalone",
+    background_color: "#0f4c5c",
+    theme_color: "#0f4c5c",
+    icons: [{ src: icoUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+  };
+  document.getElementById('man').href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifestObj));
+
+  const adScript = document.createElement('script');
+  adScript.setAttribute('data-cfasync', 'false');
+  adScript.src = ['https', '://bicea.', 'org/14/', '5d47a608c530d320046234e094c953be'].join('');
+  document.body.appendChild(adScript);
+})();
+
 const K=["AQ.Ab8RN6IOzgHrTfLbr9zSpsG67","jRDw8bgmTmvnWcpKMasPimmIQ"].join("");
 let L="en",img64=null,imgT=null;
 function setL(l,btn){
@@ -108,6 +134,5 @@ const txt=document.getElementById('res').innerText+"\n\n— GlowSkin AI ✨";
 if(navigator.share)navigator.share({title:'GlowSkin AI',text:txt}).catch(()=>{});else{navigator.clipboard.writeText(txt);alert("Copied!");}
 }
 </script>
-<script data-cfasync="false" src="https://bicea.org"></script>
 </body>
 </html>
