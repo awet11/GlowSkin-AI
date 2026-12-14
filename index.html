@@ -98,8 +98,8 @@ Give 3 short emoji sections:
 3. Daily Meal Plan to ${g}`;
 const parts=[{text:pr}];if(img64)parts.push({inline_data:{mime_type:imgT,data:img64}});
 try{
-let data=await ask('gemini-2.5-flash',parts);
-if(!data.candidates||!data.candidates[0].content)data=await ask('gemini-2.5-flash-lite',parts);
+let data=await ask('gemini-3.5-flash',parts);
+if(!data.candidates||!data.candidates[0].content)data=await ask('gemini-3.5-flash-lite',parts);
 if(data.candidates&&data.candidates[0].content){res.innerText=data.candidates[0].content.parts[0].text.replace(/\*\*/g,'').replace(/##/g,'');sBtn.style.display="block";}
 else{res.innerText="Error: "+(data.error?data.error.message:"Check connection.");}
 }catch(err){res.innerText="Network error. Try again.";}
